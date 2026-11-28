@@ -24,6 +24,16 @@ html, body {
     object-position: center 15%;
 }
 
+/* Performance: renderização diferida das galerias e secções abaixo da dobra */
+#skew-gallery > article,
+#athlete-life,
+#athlete-telemetry,
+#final-cta,
+#sponsors {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 800px;
+}
+
 /* Responsividade Mobile & Tablet */
 @media (max-width: 1023px) {
     #evolution-section .grid {
