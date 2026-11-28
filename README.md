@@ -1,53 +1,58 @@
-# SEQUEIRA — High-Conversion Coaching Platform & Digital Brand Architecture
+# Coach Sequeira — Official Coaching Platform & Athlete Portfolio
 
-Static multi-page web platform engineered for high-conversion lead acquisition, Core Web Vitals performance, and interactive visual storytelling using Semantic HTML5, Modular CSS3, Vanilla JavaScript, and GSAP.
+Zero-build multi-page web platform engineered for high-conversion client acquisition, scroll-driven visual storytelling, Core Web Vitals performance, and automated E2E UI/UX verification with Playwright.
 
-**Live Demo (GitHub Pages):** [https://lucasviniciusmo04.github.io/Site-coach-sequeira-/](https://lucasviniciusmo04.github.io/Site-coach-sequeira-/)  
-**Repository:** [https://github.com/Lucasviniciusmo04/Site-coach-sequeira-](https://github.com/Lucasviniciusmo04/Site-coach-sequeira-)
-
----
-
-## Business Context & Impact
-
-Developed as a real-world production project for **Diogo Sequeira** — BSc in Sports Science (*Faculdade de Motricidade Humana — Universidade de Lisboa*) and **WNBF Pro Natural Bodybuilder** (`@sequeirawnbfpro`).
-
-Prior to this platform, prospect inquiries, service explanations, and athlete screening were handled manually through unstructured direct messages, creating response bottlenecks and high drop-off rates. This application replaces ad-hoc manual outreach with a **structured digital funnel**:
-
-1. **Authority & Methodology Positioning:** Communicates academic credentials (FMH-ULisboa), verified competitive telemetry, and the three coaching pillars (*Training*, *Nutrition*, *Mindset*).
-2. **Evidence-Based Social Proof:** Showcases real client case studies and a 5-stage interactive physical evolution timeline.
-3. **Structured Lead Qualification:** Guides qualified prospects through a clear 3-step onboarding flow (`Initial Assessment Form` -> `Individual Case Analysis` -> `1:1 Video Strategy Presentation`), filtering high-intent leads for both *Lifestyle* and *Natural Competition* coaching.
+**Live Demo:** [https://lucasviniciusmo04.github.io/Site-coach-sequeira-/](https://lucasviniciusmo04.github.io/Site-coach-sequeira-/)
 
 ---
 
-## Tech Stack & Architecture
+## Project Overview
 
-### Front-End Core (Zero-Framework Runtime)
-- **HTML5 (Semantic Multi-Page Architecture):** Accessible document structure across the main landing page (`index.html`), dedicated coaching pillar views (`service/`), and categorized athlete archives (`atleta-*.html`), complete with Open Graph and Twitter Card metadata.
-- **CSS3 & Tailwind CSS (Utility Layer):** Modular custom stylesheet (`assets/css/style.css`) handling layout containment, responsive media queries, CSS keyframe marquees, and dark/light theme overrides (`html.dark`), paired with Tailwind CSS custom design tokens (`graphite`, `charcoal`, `battleship`, `aluminium`) and self-hosted `Eurostile` WOFF2 typography.
-- **Vanilla JavaScript (ES6+):** Dependency-free client logic (`assets/js/index.js`) managing instantaneous `PT`/`EN` internationalization (`data-i18n-*` DOM hydration), `localStorage`-persisted Dark/Light theming, interactive timeline state, and custom HTML5 video audio controls.
-- **GSAP 3 & ScrollTrigger:** Hardware-accelerated scroll-pinned sequences, horizontal transformation galleries, clip-path reveals, and pointer-driven 3D parallax.
-- **Git & GitHub Pages:** Version control, asset refactoring history, and static CDN deployment.
+Developed end-to-end as a real-world production platform for **Diogo Sequeira** — BSc in Sports Science (*Faculdade de Motricidade Humana — Universidade de Lisboa*) and **WNBF Pro Natural Bodybuilder** (`@sequeirawnbfpro`).
 
-### AI & Workflow Automation Layer (Companion Architecture)
-Alongside the front-end conversion funnel, this project was designed to operate in tandem with an automated lead-handling pipeline built in **n8n**:
-- **n8n AI Agent Orchestration:** Connects conversational intake channels to an **OpenAI API** model equipped with windowed **conversational memory** to maintain context across multi-turn prospect interactions.
-- **Strict Guardrailed System Prompt:** Engineered with deterministic business rules for initial lead triage—identifying prospect goals (*Lifestyle Recomposition* vs. *Contest Prep*), training background, and routine constraints without hallucinating clinical/prescriptive advice—before routing qualified leads into the coach's personal video onboarding queue.
+The platform serves as the central digital ecosystem for Diogo Sequeira's coaching practice, engineered to establish scientific and competitive authority, showcase verified client transformations and stage history, and convert prospects into structured 1:1 online coaching across both **Lifestyle** and **Natural Competition** tracks.
 
 ---
 
-## Engineering Decisions & Performance Optimization
+## Key Features
 
-### 1. Asset Pipeline & Core Web Vitals
-High-resolution stage and training photography originally consisted of raw camera exports (30–43 MB per JPEG, totaling several hundred megabytes), which severely degraded Largest Contentful Paint (LCP) and mobile bandwidth consumption.
-- **Media Compression & Resizing:** Batch-optimized and downsampled 110+ high-resolution photographs across six asset categories, reducing total image payload from hundreds of megabytes down to ~40 MB (~350 KB average per asset) while preserving visual sharpness on Retina displays.
-- **Prioritized Critical Rendering Path:** Applied `fetchpriority="high"` exclusively to the above-the-fold LCP hero image (`sequeira_experience.jpg`), while enforcing native `loading="lazy"` and `decoding="async"` on all below-the-fold transformation cards, logos, and archive galleries.
-- **Deferred Video & Script Loading:** Configured HTML5 `<video>` reels with `preload="metadata"` and `playsinline` to prevent network contention on initial load, and added `defer` to all external and application scripts (`gsap.min.js`, `ScrollTrigger.min.js`, `index.js`) to eliminate render-blocking execution.
-- **CSS Layout & Paint Containment:** Applied `content-visibility: auto` and `contain-intrinsic-size: auto 800px` (`assets/css/style.css`) to heavy offscreen sections (`#athlete-life`, `#athlete-telemetry`, `#final-cta`, `#sponsors`), allowing the browser to skip layout and painting work until sections approach the viewport.
-- **Main-Thread & GPU Efficiency:** Utilized `gsap.quickTo()` with `{ passive: true }` pointer listeners for the 3D hero parallax (updating transforms on the GSAP ticker without allocating new tweens per `mousemove` event), `force3D: true` GPU compositing, `scaleX` progress bar transforms (avoiding layout thrashing), and a single shared `IntersectionObserver` instance for scroll-reveal elements.
+- **Bilingual Engine (PT / EN):** Instantaneous client-side language switching via `data-i18n-pt` and `data-i18n-en` DOM attributes (`toggleLanguage()`) with zero page reloads, dynamically updating copy, navigation, and interactive timeline labels.
+- **Adaptive Dark / Light Mode:** Dynamic theme toggling (`toggleTheme()`) persisted in `localStorage`, preserving contrast ratios, adaptive SVG brand marks, and visual identity across light and dark surfaces.
+- **Scroll-Driven Animations (GSAP):** Pointer-driven 3D multi-layer parallax in the Hero (`gsap.quickTo`), pinned clip-path wipe reveals, horizontal-scroll client transformation gallery, interactive 5-milestone physical evolution timeline, and infinite marquees powered by **GSAP & ScrollTrigger**.
+- **Multi-Page Architecture:** Dedicated deep-dive pages covering the three core coaching pillars (`Training`, `Nutrition`, `Mindset`) alongside four categorized athlete archives (`Competition`, `Preparation`, `Off-Season`, `Training`).
 
-### 2. Codebase Refactoring & Responsive Architecture
-- **Scalable Directory Restructuring:** Refactored legacy flat root files into a maintainable, domain-driven hierarchy (`assets/css/`, `assets/js/`, `assets/img/` partitioned by context, `assets/videos/`, and `service/`).
-- **Mobile-First Responsive Design:** Engineered fluid layouts from `320px` viewports upward, dynamically recalculating horizontal scroll distances (`invalidateOnRefresh: true`) and adapting multi-column grids, typography scales, and `4:5` / `9:16` media containers across mobile, tablet, and desktop breakpoints.
+---
+
+## Tech Stack
+
+- **Frontend:** Semantic HTML5, Tailwind CSS (CDN), Custom CSS3, Vanilla JavaScript (ES6+), GSAP (`ScrollTrigger`), Font Awesome
+- **Automated QA & Tooling:** Python 3, Playwright, Requests (`test_ui_ux.py`), CLI batch image optimization (`sips`)
+- **Version Control & Hosting:** Git, GitHub, GitHub Pages
+
+---
+
+## Engineering Highlights & Technical Review
+
+### 1. Automated E2E UI/UX & Stress Testing (`test_ui_ux.py`)
+To guarantee production reliability across interactive state changes, animations, and conversion funnels, the repository includes an automated end-to-end QA suite written in **Python 3 + Playwright (Chromium) + Requests**, configurable for both local development (port `5502`) and production deployment:
+
+1. **Runtime Console & Exception Monitoring:** Attaches listeners to `console` (`error`) and `pageerror` events during `networkidle` page load to enforce zero unhandled JavaScript exceptions.
+2. **Internal Link & DOM Anchor Audit:** Crawls internal `a[href]` routes via `requests` to guarantee `HTTP 200` responses (zero `404` dead links) and verifies in the live DOM that every `#anchor` navigation link maps to an existing target element `id`.
+3. **External Conversion Funnel Verification:** Audits all external CTAs — verifying that the Google Forms application link is publicly accessible (`HTTP 200` without redirecting to `accounts.google.com` login walls), validating WhatsApp links against malformed or placeholder phone numbers, checking social profile URLs, and asserting `target="_blank"` behavior.
+4. **Functional UI State Testing:** Programmatically triggers `#lang-btn` and `toggleTheme()`, asserting live language state mutations and `html.dark` class toggling on `document.documentElement` without runtime errors.
+5. **UI Concurrency & Spam Stress Test:** Executes **50 consecutive zero-delay clicks** on the language switcher (`#lang-btn`), measuring total execution time and average per-click latency in milliseconds while asserting main-thread responsiveness (`document.readyState === 'complete'`) and zero console regressions.
+6. **Mobile Viewport Emulation & ScrollTrigger Validation:** Spawns an **iPhone 13** device context, performs programmatic smooth-scroll steps to activate GSAP `ScrollTrigger` timelines on touch viewports, and captures visual verification evidence (`teste_mobile.png`).
+
+### 2. Performance & Core Web Vitals Optimization
+- **Batch Media Compression (`sips`):** Resized and compressed high-resolution stage and gym photography in batch (`1600px` maximum dimension at `75%` JPEG quality via `sips`), reducing hundreds of megabytes of raw camera exports down to lightweight, web-ready assets.
+- **Resource Prioritization:** Applied `fetchpriority="high"` exclusively to the above-the-fold Hero LCP image (`sequeira_experience.jpg`), paired with native `loading="lazy"` and `decoding="async"` across all offscreen transformation galleries and brand vectors.
+- **Non-Blocking Rendering & Cache Management:** Configured HTML5 `<video>` reels with `preload="metadata"` and `playsinline` to prevent initial bandwidth contention, added `defer` to GSAP and application scripts, applied CSS `content-visibility: auto` (`contain-intrinsic-size: auto 800px`) to below-the-fold sections, cleaned up unused local `@font-face` rules to eliminate `404` console noise, and handled asset cache invalidation via URL version query parameters.
+- **GPU-Composited Animations:** Enforced `gsap.config({ force3D: true })`, passive `mousemove` listeners bound to `gsap.quickTo()` (zero tween allocation per frame), `scaleX` progress bar transforms instead of layout-triggering width animations, and a single shared `IntersectionObserver` instance for scroll-reveal elements.
+
+### 3. Architecture, SEO & Security Hygiene
+- **Zero-Build Static Architecture:** Clean, dependency-free static architecture engineered for direct deployment on GitHub Pages without external bundler overhead or fragile build pipelines.
+- **Open Graph & Social Metadata:** Configured Open Graph (`og:title`, `og:description`, `og:image`, `og:url`) and Twitter Card (`summary_large_image`) metadata with absolute production URLs for rich link previews on WhatsApp, Instagram, and search engines.
+- **Security & Repository Hygiene:** Zero hardcoded secrets or keys in version control, `rel="noopener noreferrer"` enforced on all external `target="_blank"` links to prevent reverse *tabnabbing*, and `.gitignore` rules isolating local workspace metadata and generated QA artifacts.
 
 ---
 
@@ -55,48 +60,55 @@ High-resolution stage and training photography originally consisted of raw camer
 
 ```text
 Site-coach-sequeira-/
-├── index.html                  # Main conversion landing page (PT/EN i18n + Dark/Light mode)
-├── atleta-competicao.html      # Natural bodybuilding stage archive (WNBF)
-├── atleta-preparacao.html      # Contest prep visual log
-├── atleta-seasonoff.html       # Off-season progression archive
+├── index.html                  # Main conversion landing page (PT/EN i18n, Dark/Light mode, GSAP)
+├── atleta-competicao.html      # WNBF stage & competition archive
+├── atleta-preparacao.html      # Contest preparation visual archive
+├── atleta-seasonoff.html       # Off-season muscle-building progression archive
 ├── atleta-treino.html          # Training execution & biomechanics archive
-├── service/                    # Coaching pillar detail pages
-│   ├── mindset.html            # Autonomy & long-term consistency pillar
-│   ├── nutrition.html          # Flexible & performance nutrition pillar
-│   └── training.html           # Biomechanics & volume management pillar
+├── service/                    # Dedicated coaching pillar pages
+│   ├── mindset.html            # Autonomy, clarity & long-term consistency pillar
+│   ├── nutrition.html          # Flexible & evidence-based nutrition pillar
+│   └── training.html           # Biomechanics & training volume management pillar
 ├── assets/
 │   ├── css/
-│   │   └── style.css           # Modular styles, content-visibility rules & media queries
+│   │   └── style.css           # Modular stylesheet, content-visibility & responsive breakpoints
 │   ├── js/
-│   │   └── index.js            # i18n, theme state, IntersectionObserver & GSAP timelines
-│   ├── img/                    # Web-optimized photography & brand vectors
+│   │   └── index.js            # Bilingual engine, theme state, IntersectionObserver & GSAP timelines
+│   ├── img/                    # Batch-optimized photography & SVG brand assets
 │   │   ├── atletas/            # Client transformation case studies
-│   │   ├── competicao/         # WNBF stage photography
-│   │   ├── logos/              # SVG brand marks & partner logos
-│   │   ├── preparacao/         # Contest preparation records
-│   │   ├── sequeira/           # Hero, Pro Card & physical evolution milestones
-│   │   └── treino/             # Gym & training session photography
-│   └── videos/                 # Optimized MP4 vertical reels & pillar videos
-└── README.md                   # Technical documentation
+│   │   ├── competicao/         # Natural bodybuilding stage photography
+│   │   ├── logos/              # Official SVG monograms, wordmarks & partner logos
+│   │   ├── preparacao/         # Contest prep progression records
+│   │   ├── sequeira/           # Hero, WNBF Pro Card & 5-stage physical evolution photos
+│   │   └── treino/             # Training session photography
+│   └── videos/                 # HTML5 MP4 vertical reels & coaching pillar videos
+├── test_ui_ux.py               # Automated E2E UI/UX, link audit & stress test suite (Playwright)
+└── README.md                   # Project documentation
 ```
 
 ---
 
-## Running Locally
+## Running Locally & Running Tests
 
-Because the production runtime relies on native web standards without mandatory build steps, you can run the project immediately in any local environment:
+### 1. Clone & Serve Locally
+```bash
+git clone https://github.com/Lucasviniciusmo04/Site-coach-sequeira-.git
+cd Site-coach-sequeira-
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Lucasviniciusmo04/Site-coach-sequeira-.git
-   cd Site-coach-sequeira-
-   ```
+Start a local static server on port `5502`:
+- **VS Code Live Server:** Open the folder in VS Code, configure `liveServer.settings.port` to `5502` (or match `BASE_URL` in `test_ui_ux.py` to your active Live Server port), right-click `index.html`, and select **"Open with Live Server"**.
+- **Python HTTP Server (Alternative):**
+  ```bash
+  python3 -m http.server 5502
+  ```
+  Access the platform at `http://127.0.0.1:5502/index.html`.
 
-2. **Start a local static server (recommended for accurate asset paths and media streaming):**
-   - **VS Code:** Right-click `index.html` and select **"Open with Live Server"**.
-   - **Python 3:**
-     ```bash
-     python3 -m http.server 8000
-     ```
-     Then open `http://localhost:8000` in your browser.
-   - **Direct File Access:** Alternatively, open `index.html` directly in any modern web browser.
+### 2. Run the Automated E2E Test Suite
+Ensure your local server is running and `BASE_URL` in `test_ui_ux.py` points to your active local port (`http://127.0.0.1:5502/index.html`) or the live GitHub Pages URL, then run:
+
+```bash
+pip install playwright requests
+playwright install chromium
+python test_ui_ux.py
+```
